@@ -1,1 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritchie's Arcade</title>
 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #090014;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #ff00ff;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00f7ff;
+      text-shadow: 0 0 12px #00f7ff;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(9, 0, 20, 0.75), rgba(9, 0, 20, 0.9)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 60px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 0 20px #ff00ff;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #00f7ff;
+      text-shadow: 0 0 20px #00f7ff;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #dddddd;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #ff00ff, #00f7ff);
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 0 20px #ff00ff;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #00f7ff;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 45px;
+      color: #00f7ff;
+      text-shadow: 0 0 12px #00f7ff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #140024;
+      border: 1px solid #ff00ff;
+      border-radius: 18px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.25);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 30px rgba(0, 247, 255, 0.5);
+      border-color: #00f7ff;
+    }
+
+    .card h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #ff00ff;
+    }
+
+    .card p {
+      color: #cccccc;
+      line-height: 1.6;
+    }
+
+    .games {
+      background: #05000c;
+    }
+
+    .pricing {
+      text-align: center;
+    }
+
+    .price-box {
+      max-width: 500px;
+      margin: auto;
+      background: #140024;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid #00f7ff;
+      box-shadow: 0 0 25px rgba(0, 247, 255, 0.35);
+    }
+
+    .price-box h3 {
+      font-size: 32px;
+      color: #ff00ff;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 48px;
+      color: #00f7ff;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, #140024, #090014);
+      text-align: center;
+    }
+
+    .contact p {
+      font-size: 20px;
+      margin-bottom: 25px;
+      color: #dddddd;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: black;
+      color: #aaa;
+      border-top: 1px solid #ff00ff;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 10px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Ritchie's Arcade</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#games">Games</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>Ritchie's Arcade</span></h1>
+      <p>
+        Step into a world of lights, sounds, and classic arcade fun.
+        From retro favorites to modern gaming action, Ritchie's Arcade
+        is the perfect place for families, friends, parties, and gamers of all ages.
+      </p>
+      <a href="#contact" class="btn">Plan Your Visit</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Classic Fun</h3>
+        <p>Enjoy the nostalgic feel of arcade gaming with bright lights, music, and nonstop excitement.</p>
+      </div>
+
+      <div class="card">
+        <h3>Family Friendly</h3>
+        <p>A safe and fun environment for kids, teens, adults, families, and groups.</p>
+      </div>
+
+      <div class="card">
+        <h3>Parties & Events</h3>
+        <p>Perfect for birthdays, youth groups, private events, and weekend hangouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" class="games">
+    <h2 class="section-title">Games & Attractions</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Arcade Games</h3>
+        <p>Play your favorite cabinets, racing games, shooters, sports games, and more.</p>
+      </div>
+
+      <div class="card">
+        <h3>Retro Gaming</h3>
+        <p>Relive the classics with old-school games that bring back the golden age of arcades.</p>
+      </div>
+
+      <div class="card">
+        <h3>Prize Games</h3>
+        <p>Win tickets, collect points, and trade them in for fun prizes and rewards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <h2 class="section-title">Pricing</h2>
+    <div class="price-box">
+      <h3>Affordable Fun</h3>
+      <p>Great prices for everyday play, group visits, and party packages.</p>
+      <div class="price">Starting at $10</div>
+      <a href="#contact" class="btn">Ask About Packages</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Visit Ritchie's Arcade</h2>
+    <p>Ready to play? Contact us today for hours, pricing, events, and party bookings.</p>
+    <p><strong>Phone:</strong> (304) 000-0000</p>
+    <p><strong>Email:</strong> info@ritchiesarcade.com</p>
+    <p><strong>Location:</strong> Huntington, WV</p>
+    <a href="tel:3040000000" class="btn">Call Now</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Ritchie's Arcade. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
